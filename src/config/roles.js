@@ -1,0 +1,25 @@
+const ROLE_MAP = {
+  Member: "1401731081018933278",
+  BusinessPartner: "988612967622922260",
+  NotedMember: "1401731079173308566",
+  Contributor: "1410732956099805316",
+  DesignTeam: "1408585892670734347",
+  MediaUploader: "1401731081018933278",
+  JuniorStaff: "1401731075406954557",
+  IntermediateStaff: "333333333333333333",
+  SkilledStaff: "1401731074689859784",
+  HarborStaff: "1401731073439825941",
+  TideAssistant: "1401731072370413618",
+  WaveSupervisor: "1401731071355257013",
+  CurrentCoordinator: "1401731070528979064",
+  HarborManager: "1401731069920673792",
+  ExecutiveAssistant: "1401731068717174838",
+  ExecutiveOfficer: "1401731068100350134",
+  ExecutiveDirector: "1401731067718799452",
+  CreativeTeam: "1401731066791989390",
+  VicePresident: "1401731065395155038",
+  President: "1401731064833118339",
+  Owner: "988611016944410635",
+};
+
+module.exports = { ROLE_MAP };
