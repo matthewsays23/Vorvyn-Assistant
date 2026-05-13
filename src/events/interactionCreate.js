@@ -11,6 +11,10 @@ const {
 } = require("discord.js");
 
 const { pickRandomWinners } = require("../utils/giveawayManager");
+const {
+  VERIFY_BUTTON_ID,
+  resolveVerifyRole,
+} = require("../utils/verificationPanel");
 
 const TICKET_CATEGORY_ID = "1495799420015345744";
 const STAFF_ROLE_ID = "1492335389149495528";
@@ -86,6 +90,45 @@ module.exports = {
 
       // Buttons
       if (interaction.isButton()) {
+        if (interaction.customId === VERIFY_BUTTON_ID) {
+          const role = await resolveVerifyRole(interaction.guild);
+
+          if (!role) {
+            return await safeReply({
+              content: "🪸 I could not find the Aqua role. Please ask staff to configure VERIFY_ROLE_ID or create a role named aqua.",
+            });
+          }
+
+          const member = await interaction.guild.members
+            .fetch(interaction.user.id)
+            .catch(() => null);
+
+          if (!member) {
+            return await safeReply({
+              content: "🪸 I could not find your server member profile.",
+            });
+          }
+
+          if (member.roles.cache.has(role.id)) {
+            return await safeReply({
+              content: `🐚 You already have the ${role} role.`,
+            });
+          }
+
+          try {
+            await member.roles.add(role);
+          } catch (error) {
+            console.error("verification role add error:", error);
+            return await safeReply({
+              content: "🪸 I could not give you the Aqua role. Please make sure my bot role is above the Aqua role in Discord settings.",
+            });
+          }
+
+          return await safeReply({
+            content: `🌊 You are verified! The ${role} role has been added.`,
+          });
+        }
+
         if (interaction.customId === "vorvyn_order_ticket") {
           const existingTicket = interaction.guild.channels.cache.find((channel) => {
             if (channel.parentId !== TICKET_CATEGORY_ID) return false;
