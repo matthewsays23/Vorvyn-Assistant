@@ -49,7 +49,7 @@ function buildVerificationPanel(guildId, roleMention = "@aqua") {
     .setTitle("<:vorvyntypo:1492367065040945284> Let's get you verified!")
     .setDescription(
       [
-        `To gain full access to the server, you'll need to obtain the ${roleMention} role. Please take a moment to review the rules and regulations linked below, and once you've done so, click to receive the Aqua role.\n\n#- Thank you for helping us keep the community safe!`,
+        `To gain full access to the server, you'll need to obtain the ${roleMention} role. Please take a moment to review the rules and regulations linked below, and once you've done so, click to receive the Aqua role.\n\n #- Thank you for helping us keep the community safe!`,
       ].join("\n")
     )
     .setFooter({ text: "Vorvyn was established in 2026." });
